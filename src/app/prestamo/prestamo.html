@@ -1,0 +1,221 @@
+
+<div class="contenedor">
+
+  <h1>Sistema de Préstamos Deportivos</h1>
+
+  <p class="descripcion">
+    Centro de Biotecnología Agropecuaria - SENA
+  </p>
+
+  <!-- FORMULARIO DE PRÉSTAMO -->
+  <section class="seccion">
+
+    <h2>Registrar préstamo</h2>
+
+    <div class="formulario">
+
+      <label>Nombre del aprendiz:</label>
+
+      <input
+        type="text"
+        [(ngModel)]="nombreAprendiz"
+        name="nombreAprendiz"
+        placeholder="Ingrese el nombre del aprendiz"
+      />
+
+      <label>Seleccionar implemento:</label>
+
+      <select
+        [(ngModel)]="implementoSeleccionado"
+        name="implementoSeleccionado"
+      >
+        <option [ngValue]="null">
+          Seleccione un implemento
+        </option>
+
+        @for (item of implementos; track item.id) {
+          <option [ngValue]="item.id">
+            {{ item.nombre }}
+          </option>
+        }
+
+      </select>
+
+      <label>Cantidad solicitada:</label>
+
+      <input
+        type="number"
+        [(ngModel)]="cantidadSolicitada"
+        name="cantidadSolicitada"
+        min="1"
+        max="2"
+        step="1"
+      />
+
+      <button
+        type="button"
+        (click)="registrarPrestamo()"
+      >
+        Registrar préstamo
+      </button>
+
+      <!-- MENSAJE DE ERROR -->
+      @if (mensajeError) {
+        <p class="error">
+          {{ mensajeError }}
+        </p>
+      }
+
+    </div>
+
+  </section>
+
+
+  <!-- CATÁLOGO DE IMPLEMENTOS -->
+  <section class="seccion">
+
+    <h2>Inventario disponible</h2>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Implemento</th>
+          <th>Categoría</th>
+          <th>Unidades disponibles</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        @for (item of implementos; track item.id) {
+
+          <tr>
+            <td>{{ item.nombre }}</td>
+            <td>{{ item.categoria }}</td>
+            <td>{{ item.disponibles }}</td>
+          </tr>
+
+        }
+
+      </tbody>
+
+    </table>
+
+  </section>
+
+
+  <!-- LISTADO DE PRÉSTAMOS -->
+  <section class="seccion">
+
+    <h2>Listado de préstamos</h2>
+
+    @if (prestamos.length > 0) {
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Aprendiz</th>
+            <th>Implemento</th>
+            <th>Cantidad</th>
+            <th>Estado</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @for (prestamo of prestamos; track prestamo.id) {
+
+            <tr>
+
+              <td>{{ prestamo.aprendiz }}</td>
+
+              <td>{{ prestamo.implemento }}</td>
+
+              <td>{{ prestamo.cantidad }}</td>
+
+              <td>
+
+                @if (prestamo.estado === 'Prestado') {
+                  <span class="pendiente">
+                    Pendiente de devolución
+                  </span>
+                }
+
+                @if (prestamo.estado === 'Devuelto') {
+                  <span class="devuelto">
+                    Devuelto
+                  </span>
+                }
+
+              </td>
+
+              <td>
+
+                @if (prestamo.estado === 'Prestado') {
+
+                  <button
+                    type="button"
+                    class="boton-devolucion"
+                    (click)="registrarDevolucion(prestamo)"
+                  >
+                    Registrar devolución
+                  </button>
+
+                } @else {
+
+                  <span>Devolución realizada</span>
+
+                }
+
+              </td>
+
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    } @else {
+
+      <p class="vacio">
+        No hay préstamos registrados.
+      </p>
+
+    }
+
+  </section>
+
+
+  <!-- RESUMEN -->
+  <section class="seccion resumen">
+
+    <h2>Resumen de préstamos</h2>
+
+    <div class="resumen-contenedor">
+
+      <div class="tarjeta">
+        <h3>Total registrados</h3>
+        <p>{{ totalPrestamos }}</p>
+      </div>
+
+      <div class="tarjeta">
+        <h3>Pendientes</h3>
+        <p>{{ prestamosPendientes }}</p>
+      </div>
+
+      <div class="tarjeta">
+        <h3>Devueltos</h3>
+        <p>{{ prestamosDevueltos }}</p>
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
+
